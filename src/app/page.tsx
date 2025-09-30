@@ -36,13 +36,15 @@ interface qrData{
     })
     if(response.ok){
       let data = await response.json()
-      if(data === "NoEntryFound"){
+      console.log(data)
+      if(data.data === "NoEntryFound"){
         toast.error("No Entry Found")
       }
-      else if(data === "ContactCoder"){
+      else if(data.data === "ContactCoder"){
         toast.error("Internal Server Error")
       }
       else{
+        console.log(data?.data[0])
         setScannedData(data.data[0])
       }
     }
@@ -119,11 +121,11 @@ interface qrData{
       )}
 
       {/* Show success after scanning */}
-      {scannedResult && (
+      {ScannedData && (
         <div className="mt-6 w-[320px] max-w-full p-6 bg-green-100 border-2 border-green-400 rounded-xl shadow-md text-center">
           <p className="text-green-800 font-bold text-xl">🎉 Yay! QR Code Scanned</p>
           <h6 className="text-zinc-900">Name: {ScannedData?.fullname}</h6>
-          {ScannedData && !ScannedData?.isScanner ? <p className="text-green-600">Welcome to the fest ✅</p> : <p className="text-red-600">Already Scanned ❌</p>}
+          {!ScannedData?.isScanner ? <p className="text-green-600">Welcome to the fest ✅</p> : <p className="text-red-600">Already Scanned ❌</p>}
         </div>
       )}
     </div>

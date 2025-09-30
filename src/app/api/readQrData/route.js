@@ -11,7 +11,7 @@ export async function PUT(req) {
         const { qrstring } = body;
 
         // Query with Mongoose
-        const result = await User.find({ qrCodeData: "qrstring" });
+        const result = await User.find({ qrCodeData: qrstring });
 
         if (result.length > 0) {
             await User.updateOne(
