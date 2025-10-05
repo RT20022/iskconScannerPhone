@@ -99,7 +99,7 @@ interface qrData{
     <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-b from-indigo-50 to-purple-100 p-6">
       <div><Toaster/></div>
       <h1 className="text-3xl font-extrabold mb-8 text-indigo-700">
-        📷 QR Code Scanner
+        UDAAN Scanner
       </h1>
 
       {/* Show button if not scanning and no result */}
